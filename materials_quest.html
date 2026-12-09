@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Materials Quest</title>
+<meta name="claude:search" content="A colourful quiz game for children about materials. Players look at pictures and name materials such as wood, plastic and glass, choose properties like hard, soft, rigid and flexible, and say how materials change (stretch, twist, bend, compress). Like a science revision quiz for primary school.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#FFFDF5;--ink:#14264D;--card:#fff;--panel:#EAF4FF;--line:#3B82D6;--btn:#8CC8FF;--btn2:#C6EE8E;--btn3:#DDB8FF;--ok:#2E9E4F;--bad:#D6453D;--head:#F3D9A4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A2E;--ink:#EAF0FF;--card:#1C2744;--line:#6AA9E8;--head:#5B4A2A}}
+:root[data-theme="dark"]{--bg:#121A2E;--ink:#EAF0FF;--card:#1C2744;--line:#6AA9E8;--head:#5B4A2A}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Comic Sans MS","Chalkboard SE","Comic Relief","Trebuchet MS",sans-serif;font-weight:bold;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:640px;padding:16px;text-align:center}
+.title{background:var(--head);border:4px solid #C99A4B;border-radius:26px;padding:10px 14px;font-size:clamp(26px,7vw,40px);margin:6px 0 12px}
+.sub{font-size:18px;margin:0 0 14px}
+.btn{display:block;width:100%;margin:10px 0;padding:14px;font:inherit;font-size:20px;color:#14264D;border:4px solid #14264D33;border-radius:22px;cursor:pointer;background:var(--btn);transition:transform .1s}
+.btn:active{transform:scale(.97)}.b2{background:var(--btn2)}.b3{background:var(--btn3)}.b4{background:#FFC8DD}
+.bar{display:flex;justify-content:space-between;font-size:18px;margin:4px 2px 8px}
+.prog{height:12px;background:#0002;border-radius:8px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.pic{background:var(--panel);border:4px solid var(--line);border-radius:22px;padding:8px}
+.pic svg{width:100%;height:clamp(150px,34vh,230px)}
+.q{font-size:22px;margin:12px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:16px 8px;font:inherit;font-size:21px;border:4px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;cursor:pointer;text-transform:capitalize}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{min-height:54px;font-size:19px;margin:12px 0 4px}
+.stars{font-size:54px;letter-spacing:6px}.big{font-size:44px;margin:8px 0}
+.hide{display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#E5252A"/></marker></defs><symbol id="i-wood" viewBox="-110 -85 220 170"><path d="M-62,-18 L40,-42 L40,22 L-62,46Z" fill="#B5733C" stroke="#6B3F1D" stroke-width="3"/>
+<path d="M-40,-20 L-45,36 M-15,-26 L-18,40 M10,-32 L8,32" stroke="#8A5226" stroke-width="3" fill="none"/>
+<ellipse cx="-62" cy="14" rx="18" ry="32" fill="#EBC58C" stroke="#6B3F1D" stroke-width="3"/>
+<ellipse cx="-62" cy="14" rx="11" ry="21" fill="none" stroke="#B5733C" stroke-width="2.5"/><ellipse cx="-62" cy="14" rx="4" ry="9" fill="none" stroke="#B5733C" stroke-width="2.5"/>
+<ellipse cx="40" cy="-10" rx="18" ry="32" fill="#C98B4E" stroke="#6B3F1D" stroke-width="3"/></symbol><symbol id="i-plastic" viewBox="-110 -85 220 170"><g transform="rotate(14)"><rect x="-10" y="-70" width="20" height="14" rx="3" fill="#2F7DE1" stroke="#1B4F9C" stroke-width="3"/>
+<path d="M-9,-56 L9,-56 L12,-40 Q34,-28 32,-4 L30,40 Q28,60 0,62 Q-28,60 -30,40 L-32,-4 Q-34,-28 -12,-40Z" fill="#9FD3FF" stroke="#2F7DE1" stroke-width="3.5"/>
+<path d="M-26,-6 Q0,6 26,-6 M-28,24 Q0,36 28,24" stroke="#5AA6F0" stroke-width="3" fill="none"/><path d="M-18,-20 L-20,40" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/></g></symbol><symbol id="i-paper" viewBox="-110 -85 220 170"><path d="M-48,-60 L48,-60 L48,28 L22,60 L-48,60Z" fill="#fff" stroke="#6B7CA8" stroke-width="3.5" transform="rotate(-4)"/>
+<path d="M48,28 L22,60 L22,34 Z" fill="#D8DEEF" stroke="#6B7CA8" stroke-width="3" transform="rotate(-4)"/></symbol><symbol id="i-rubber" viewBox="-110 -85 220 170"><ellipse cx="0" cy="22" rx="55" ry="36" fill="#FFD52E" stroke="#C99A00" stroke-width="3.5"/>
+<path d="M-30,12 Q-10,38 20,16" stroke="#E0B000" stroke-width="3" fill="none"/>
+<path d="M30,10 Q60,-6 56,26 Q50,40 30,36Z" fill="#FFD52E" stroke="#C99A00" stroke-width="3"/>
+<circle cx="-12" cy="-26" r="26" fill="#FFD52E" stroke="#C99A00" stroke-width="3.5"/>
+<path d="M8,-28 Q34,-34 38,-22 Q30,-14 8,-18Z" fill="#FF8A1F" stroke="#C25E00" stroke-width="3"/>
+<circle cx="-14" cy="-34" r="4.5" fill="#222"/><circle cx="-13" cy="-35.5" r="1.5" fill="#fff"/></symbol><symbol id="i-glass" viewBox="-110 -85 220 170"><path d="M-42,-62 L42,-62 L32,58 Q0,64 -32,58Z" fill="#DDF2FF" stroke="#4E9BD1" stroke-width="3.5"/>
+<path d="M-38,-30 L38,-30 L32,58 Q0,64 -32,58Z" fill="#9AD4F5" opacity=".7"/>
+<ellipse cx="0" cy="-62" rx="42" ry="8" fill="#EAF7FF" stroke="#4E9BD1" stroke-width="3"/>
+<path d="M-26,-50 L-20,40" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/></symbol><symbol id="i-fabric" viewBox="-110 -85 220 170"><rect x="-58" y="-2" width="112" height="46" rx="14" fill="#F05A91" stroke="#B02F63" stroke-width="3.5"/>
+<rect x="-52" y="-34" width="108" height="44" rx="14" fill="#FF7DAB" stroke="#B02F63" stroke-width="3.5" transform="rotate(-4)"/><circle cx="-30" cy="-18" r="3.5" fill="#fff"/><circle cx="-10" cy="-8" r="3.5" fill="#fff"/><circle cx="10" cy="-18" r="3.5" fill="#fff"/><circle cx="30" cy="-8" r="3.5" fill="#fff"/><circle cx="-30" cy="20" r="3.5" fill="#fff"/><circle cx="-10" cy="30" r="3.5" fill="#fff"/><circle cx="10" cy="20" r="3.5" fill="#fff"/><circle cx="30" cy="30" r="3.5" fill="#fff"/></symbol><symbol id="i-metal" viewBox="-110 -85 220 170"><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#8E99A6"/><stop offset=".35" stop-color="#E8EDF2"/><stop offset="1" stop-color="#7C8794"/></linearGradient></defs>
+<path d="M-38,-48 L-38,50 Q0,70 38,50 L38,-48Z" fill="url(#mg)" stroke="#4F5B68" stroke-width="3.5"/>
+<ellipse cx="0" cy="-48" rx="38" ry="12" fill="#D5DCE3" stroke="#4F5B68" stroke-width="3.5"/>
+<path d="M-38,-20 Q0,-8 38,-20 M-38,10 Q0,22 38,10 M-38,34 Q0,46 38,34" stroke="#4F5B68" stroke-width="2.5" fill="none"/></symbol><symbol id="i-rock" viewBox="-110 -85 220 170"><path d="M-62,40 L-48,-10 L-18,-38 L28,-42 L58,-8 L66,40 Z" fill="#9AA0A6" stroke="#4F565C" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M-18,-38 L-8,0 L20,12 M28,-42 L24,-6" stroke="#6B7278" stroke-width="3" fill="none"/>
+<path d="M-40,-4 L-20,-24" stroke="#D5D9DD" stroke-width="5" stroke-linecap="round"/>
+<path d="M44,40 L48,22 L66,18 L78,40Z" fill="#8A9096" stroke="#4F565C" stroke-width="3"/></symbol><symbol id="i-shiny" viewBox="-110 -85 220 170"><g transform="rotate(-28)"><ellipse cx="-30" cy="0" rx="34" ry="22" fill="#C9D1D9" stroke="#59636E" stroke-width="3.5"/><ellipse cx="-32" cy="-3" rx="22" ry="12" fill="#EEF2F6"/>
+<path d="M2,-5 L88,-8 Q96,0 88,8 L2,5Z" fill="#B7C0C9" stroke="#59636E" stroke-width="3.5"/></g><path d="M-62,-68 Q-58.4,-51.6 -42,-48 Q-58.4,-44.4 -62,-28 Q-65.6,-44.4 -82,-48 Q-65.6,-51.6 -62,-68Z" fill="#FFD43B" stroke="#E0A800" stroke-width="1.5"/><path d="M-30,-78 Q-28.56,-71.44 -22,-70 Q-28.56,-68.56 -30,-62 Q-31.44,-68.56 -38,-70 Q-31.44,-71.44 -30,-78Z" fill="#FFD43B" stroke="#E0A800" stroke-width="1.5"/><path d="M58,26 Q60.52,37.48 72,40 Q60.52,42.52 58,54 Q55.48,42.52 44,40 Q55.48,37.48 58,26Z" fill="#FFD43B" stroke="#E0A800" stroke-width="1.5"/></symbol><symbol id="i-soft" viewBox="-110 -85 220 170"><g fill="#fff" stroke="#6AA9E8" stroke-width="3.5"><circle cx="-40" cy="14" r="26"/><circle cx="-10" cy="-18" r="32"/><circle cx="26" cy="-6" r="30"/><circle cx="48" cy="24" r="22"/><rect x="-50" y="14" width="110" height="34" rx="17" stroke="none"/></g>
+<path d="M-60,40 Q0,56 66,40" stroke="#6AA9E8" stroke-width="3.5" fill="none"/></symbol><symbol id="i-rigid" viewBox="-110 -85 220 170"><path d="M-72,10 L0,-24 L76,-2 L4,36Z" fill="#2F7DE1" stroke="#143F86" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M-72,10 L4,36 L4,58 L-72,32Z" fill="#F6E7B4" stroke="#143F86" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M4,36 L76,-2 L76,20 L4,58Z" fill="#E9D79A" stroke="#143F86" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M-60,34 L-4,52 M-60,42 L-4,60" stroke="#C2AE70" stroke-width="2"/></symbol><symbol id="i-flexible" viewBox="-110 -85 220 170"><path d="M-60,-8 Q-70,40 -30,42 Q0,40 10,10 Q30,-30 70,-34 L78,-4 Q50,0 40,24 Q20,58 -30,62 Q-86,58 -80,-4Z" fill="#FFD43B" stroke="#C99A00" stroke-width="3.5" stroke-linejoin="round"/>
+<ellipse cx="-62" cy="-2" rx="16" ry="20" fill="#F2B90F" stroke="#C99A00" stroke-width="3"/><ellipse cx="-62" cy="-2" rx="6" ry="9" fill="none" stroke="#C99A00" stroke-width="3"/></symbol><symbol id="i-stretch" viewBox="-165 -85 330 170"><ellipse cx="0" cy="22" rx="105" ry="10" fill="#FF5FA2" stroke="#C0306E" stroke-width="3"/><g transform="translate(-98,26) scale(1,1)"><path d="M0,-34 Q30,-44 46,-20 Q58,4 40,32 L-10,36Z" fill="#F6C9A0" stroke="#D9996A" stroke-width="3" stroke-linejoin="round"/><path d="M14,-22 L34,-8 M20,-2 L40,8" stroke="#D9996A" stroke-width="3" stroke-linecap="round" fill="none"/></g><g transform="translate(98,26) scale(-1,1)"><path d="M0,-34 Q30,-44 46,-20 Q58,4 40,32 L-10,36Z" fill="#F6C9A0" stroke="#D9996A" stroke-width="3" stroke-linejoin="round"/><path d="M14,-22 L34,-8 M20,-2 L40,8" stroke="#D9996A" stroke-width="3" stroke-linecap="round" fill="none"/></g><path d="M-30,-40 L-70,-40" stroke="#E5252A" stroke-width="5" marker-end="url(#ah)"/><path d="M30,-40 L70,-40" stroke="#E5252A" stroke-width="5" marker-end="url(#ah)"/><path d="M-38,-40 L38,-40" stroke="#E5252A" stroke-width="5"/></symbol><symbol id="i-twist" viewBox="-165 -85 330 170"><g transform="translate(-98,28) scale(1,1)"><path d="M0,-34 Q30,-44 46,-20 Q58,4 40,32 L-10,36Z" fill="#F6C9A0" stroke="#D9996A" stroke-width="3" stroke-linejoin="round"/><path d="M14,-22 L34,-8 M20,-2 L40,8" stroke="#D9996A" stroke-width="3" stroke-linecap="round" fill="none"/></g><g transform="translate(98,28) scale(-1,1)"><path d="M0,-34 Q30,-44 46,-20 Q58,4 40,32 L-10,36Z" fill="#F6C9A0" stroke="#D9996A" stroke-width="3" stroke-linejoin="round"/><path d="M14,-22 L34,-8 M20,-2 L40,8" stroke="#D9996A" stroke-width="3" stroke-linecap="round" fill="none"/></g><path d="M-80,24 Q-55,2 -30,24 T20,24 T80,24" fill="none" stroke="#2F6FD8" stroke-width="22" stroke-linecap="round"/>
+<path d="M-80,24 Q-55,2 -30,24 T20,24 T80,24" fill="none" stroke="#9CC4FA" stroke-width="5" stroke-dasharray="8 14" stroke-linecap="round"/>
+<path d="M-40,-8 Q-20,-52 6,-30" fill="none" stroke="#E5252A" stroke-width="5" marker-end="url(#ah)"/><path d="M40,52 Q20,84 -6,66" fill="none" stroke="#E5252A" stroke-width="5" marker-end="url(#ah)"/></symbol><symbol id="i-bend" viewBox="-165 -85 330 170"><g transform="translate(-100,40) scale(1,1)"><path d="M0,-34 Q30,-44 46,-20 Q58,4 40,32 L-10,36Z" fill="#F6C9A0" stroke="#D9996A" stroke-width="3" stroke-linejoin="round"/><path d="M14,-22 L34,-8 M20,-2 L40,8" stroke="#D9996A" stroke-width="3" stroke-linecap="round" fill="none"/></g><g transform="translate(100,40) scale(-1,1)"><path d="M0,-34 Q30,-44 46,-20 Q58,4 40,32 L-10,36Z" fill="#F6C9A0" stroke="#D9996A" stroke-width="3" stroke-linejoin="round"/><path d="M14,-22 L34,-8 M20,-2 L40,8" stroke="#D9996A" stroke-width="3" stroke-linecap="round" fill="none"/></g><path d="M-84,36 Q0,-60 84,36" fill="none" stroke="#1F5FD0" stroke-width="20" stroke-linecap="round"/><path d="M-84,36 Q0,-60 84,36" fill="none" stroke="#5E9BF2" stroke-width="7" stroke-linecap="round"/>
+<path d="M-60,-30 Q0,-72 60,-30" fill="none" stroke="#E5252A" stroke-width="4.5"/></symbol><symbol id="i-compress" viewBox="-165 -85 330 170"><path d="M-62,10 L62,10 L62,60 L-62,60Z" fill="#FFD43B" stroke="#C99A00" stroke-width="3.5" stroke-linejoin="round" rx="8"/>
+<g fill="#E0A800"><circle cx="-40" cy="28" r="3"/><circle cx="-10" cy="22" r="3"/><circle cx="24" cy="32" r="3"/><circle cx="44" cy="24" r="3"/><circle cx="-24" cy="46" r="3"/><circle cx="12" cy="48" r="3"/><circle cx="48" cy="46" r="3"/></g>
+<path d="M-28,-10 Q10,-34 78,-52 L84,-20 Q40,-4 10,22 L-30,18Z" fill="#F6C9A0" stroke="#D9996A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-60,-62 L-60,-24" stroke="#E5252A" stroke-width="6" marker-end="url(#ah)"/></symbol></svg>
+<main>
+<section id="home"><div class="title">Materials Quest</div><p class="sub">Look at the picture and pick the right answer. Ready for Sunday’s test?</p>
+<button class="btn" data-l="0">1. Name the material</button><button class="btn b2" data-l="1">2. Properties</button><button class="btn b3" data-l="2">3. Changing materials</button><button class="btn b4" data-l="all">Play everything</button></section>
+<section id="play" class="hide"><div class="bar"><span id="lv"></span><span id="sc"></span></div><div class="prog"><i id="pg"></i></div>
+<div class="pic"><svg id="pic" aria-hidden="true"></svg></div><div class="q" id="q"></div><div class="opts" id="opts"></div><div class="fb" id="fb"></div><button class="btn hide" id="next">Next</button></section>
+<section id="end" class="hide"><div class="title">Well done!</div><div class="stars" id="st"></div><div class="big" id="fs"></div><p class="sub" id="msg"></p><button class="btn" id="again">Play again</button><button class="btn b2" id="menu">Back to menu</button></section>
+</main>
+<script>
+const L1=[['wood','Wood','Wood comes from trees.'],['plastic','Plastic','Plastic is light and waterproof.'],['paper','Paper','Paper is thin and easy to tear.'],['rubber','Rubber','Rubber is stretchy and waterproof.'],['glass','Glass','Glass is hard and see-through.'],['fabric','Fabric','Fabric is soft and flexible.'],['metal','Metal','Metal is hard, strong and shiny.'],['rock','Rock','Rock is very hard and heavy.']];
+const NAMES=L1.map(x=>x[1].toLowerCase());
+const LV=[
+ {t:'Name the material',q:'What material is this made of?',items:L1.map(([i,a,h])=>({ic:i,a:a.toLowerCase(),h,o:null}))},
+ {t:'Properties',q:'Which word describes it?',items:[
+  {ic:'shiny',a:'shiny',h:'A metal spoon is shiny.',o:['shiny','dull']},
+  {ic:'rock',a:'hard',h:'A rock is hard.',o:['hard','soft']},
+  {ic:'soft',a:'soft',h:'Cotton wool is soft.',o:['hard','soft']},
+  {ic:'rigid',a:'rigid',h:'A book is rigid. It does not bend.',o:['rigid','flexible']},
+  {ic:'flexible',a:'flexible',h:'A mat is flexible. It bends easily.',o:['rigid','flexible']}]},
+ {t:'Changing materials',q:'What are we doing to the material?',items:[
+  {ic:'stretch',a:'stretch',h:'Pulling it longer is stretching.',o:null},
+  {ic:'twist',a:'twist',h:'Turning it around is twisting.',o:null},
+  {ic:'bend',a:'bend',h:'Making it curve is bending.',o:null},
+  {ic:'compress',a:'compress',h:'Pressing it smaller is compressing.',o:null}]}];
+const CH=['stretch','twist','bend','compress'];
+const $=id=>document.getElementById(id);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let Q=[],i=0,s=0,last=null,locked=false;
+function show(id){['home','play','end'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
+function start(l){last=l;const ls=l==='all'?[0,1,2]:[+l];
+ Q=[];ls.forEach(k=>sh(LV[k].items).forEach(it=>Q.push({...it,lv:k})));i=0;s=0;show('play');ask()}
+function ask(){locked=false;const c=Q[i];$('lv').textContent=LV[c.lv].t;$('sc').textContent='Score: '+s;
+ $('pg').style.width=(i/Q.length*100)+'%';$('pic').setAttribute('viewBox',['stretch','twist','bend','compress'].includes(c.ic)?'0 0 330 170':'0 0 220 170');
+ $('pic').innerHTML='<use href="#i-'+c.ic+'" width="100%" height="100%"/>';$('q').textContent=LV[c.lv].q;$('fb').textContent='';$('next').classList.add('hide');
+ let o=c.o;if(!o){o=c.lv===0?sh([c.a,...sh(NAMES.filter(n=>n!==c.a)).slice(0,3)]):CH.slice();}
+ else o=sh(o);
+ $('opts').innerHTML='';o.forEach(w=>{const b=document.createElement('button');b.className='opt';b.textContent=w;b.onclick=()=>pick(b,w);$('opts').appendChild(b)})}
+function pick(b,w){if(locked)return;locked=true;const c=Q[i];const ok=w===c.a;
+ if(ok){s++;b.classList.add('ok');$('fb').textContent='⭐ Correct! '+c.h}else{b.classList.add('no');
+  [...$('opts').children].forEach(x=>{if(x.textContent===c.a)x.classList.add('ok')});$('fb').textContent='Not quite. It is '+c.a+'. '+c.h}
+ $('sc').textContent='Score: '+s;$('next').textContent=i===Q.length-1?'See my score':'Next';$('next').classList.remove('hide')}
+$('next').onclick=()=>{i++;if(i<Q.length)ask();else finish()};
+function finish(){const p=s/Q.length,n=p>=.9?3:p>=.6?2:1;$('st').textContent='⭐'.repeat(n)+'☆'.repeat(3-n);
+ $('fs').textContent=s+' / '+Q.length;$('msg').textContent=n===3?'Amazing! You are a materials expert!':n===2?'Great job! Try again for 3 stars.':'Good try! Read your sheet and play again.';show('end')}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>start(b.dataset.l));
+$('again').onclick=()=>start(last);$('menu').onclick=()=>show('home');
+</script></body></html>
